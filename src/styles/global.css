@@ -280,6 +280,134 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   border: 1px solid rgba(22, 58, 95, 0.16);
 }
 
+/* ============================================================================
+   Site header — single-row desktop bar, collapsible menu on narrow viewports
+   ============================================================================ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: color-mix(in srgb, var(--color-bg) 88%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-header__inner {
+  position: relative; /* anchors the mobile panel */
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 68px;
+  flex-wrap: nowrap; /* the classic cause of a wrapped CTA */
+}
+
+.site-logo {
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  text-decoration: none;
+  line-height: 1;
+}
+.site-logo:hover { color: var(--color-text); }
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+  margin-inline: auto; /* centres the nav between logo and actions */
+}
+
+.site-nav a {
+  white-space: nowrap;
+  padding: 0.4rem 0.45rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+.site-nav a:hover {
+  color: var(--color-text);
+  background: var(--color-muted-bg);
+}
+.site-nav a.is-active,
+.site-nav a[aria-current="page"] {
+  color: var(--color-accent);
+  background: rgba(22, 58, 95, 0.08);
+}
+
+.site-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0; /* actions never wrap or shrink */
+  white-space: nowrap;
+}
+
+.site-actions .btn {
+  padding: 0.55rem 1.1rem;
+  font-size: 0.875rem;
+}
+
+.menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  cursor: pointer;
+}
+.menu-toggle:hover { border-color: var(--color-accent); color: var(--color-accent); }
+
+.resume-label-short { display: none; }
+
+/* Below 1200px the 8-item nav + CTA no longer fit on one row: collapse to a menu.
+   (Measured single-row requirement ≈ 1140px of content at these sizes.) */
+@media (max-width: 1200px) {
+  .site-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.125rem;
+    margin: 0;
+    padding: 0.5rem 1.5rem 1rem;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow-lg);
+  }
+  .site-nav.is-open { display: flex; }
+  .site-nav a {
+    padding: 0.8rem 0.75rem;
+    font-size: 1rem;
+    border-radius: var(--radius);
+  }
+  .menu-toggle { display: inline-flex; }
+}
+
+@media (max-width: 640px) {
+  .site-header__inner { height: 60px; gap: 0.5rem; }
+  .site-logo { font-size: 1.05rem; }
+  .resume-label-full { display: none; }
+  .resume-label-short { display: inline; }
+  .site-actions .btn { padding: 0.5rem 0.75rem; }
+}
+
 /* Print styles */
 @media print {
   .no-print { display: none !important; }

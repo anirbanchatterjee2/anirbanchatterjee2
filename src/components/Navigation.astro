@@ -1,36 +1,90 @@
 ---
-import { profile, seoDefaults } from '../data/profile';
+import { profile } from '../data/profile';
 import { navLinks } from '../data/navigation';
 import ThemeToggle from './ThemeToggle.astro';
 
 const current = Astro.url.pathname;
+const isActive = (href: string) => current === href || (href !== '/' && current.startsWith(href));
 ---
-<header class="no-print" style="position: sticky; top: 0; z-index: 100; background: color-mix(in srgb, var(--color-bg) 90%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--color-border);">
-  <div class="container" style="height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 1rem;">
-    <a href="/" aria-label={`${profile.name} — home`} style="font-family: var(--font-serif); font-size: 1.5rem; font-weight: 500; letter-spacing: -0.03em; color: var(--color-text); text-decoration: none;">
+<header class="site-header no-print">
+  <div class="site-header__inner container">
+    <a href="/" class="site-logo" aria-label={`${profile.name} — home`}>
       ANIRBAN CHATTERJEE
     </a>
-    <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-      <nav aria-label="Primary" style="display: flex; gap: 0.5rem;">
-        {navLinks.map((l) => (
-          <a
-            href={l.href}
-            aria-current={current === l.href ? 'page' : undefined}
-            style={`padding: 0.5rem 0.875rem; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 500; text-decoration: none; ${current === l.href ? 'color: var(--color-accent); background: rgba(22, 58, 95, 0.08);' : 'color: var(--color-text-secondary);'}`}
-          >
-            {l.label}
-          </a>
-        ))}
-      </nav>
+
+    <nav id="site-nav" class="site-nav" aria-label="Primary">
+      {navLinks.map((l) => (
+        <a
+          href={l.href}
+          class={isActive(l.href) ? 'is-active' : undefined}
+          aria-current={isActive(l.href) ? 'page' : undefined}
+        >
+          {l.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="site-actions">
       <ThemeToggle />
       <a
         href={profile.resumePdfPath}
-        download
+        download="Anirban Chatterjee - Resume.pdf"
         class="btn btn-primary"
-        style="padding: 0.6rem 1.25rem; font-size: 0.875rem;"
+        title="Download resume (PDF)"
       >
-        Download Resume
+        <span class="resume-label-full">Download Resume</span>
+        <span class="resume-label-short">Resume</span>
       </a>
+      <button
+        type="button"
+        id="menu-toggle"
+        class="menu-toggle"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label="Open navigation menu"
+        title="Menu"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
     </div>
   </div>
 </header>
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const nav = document.getElementById('site-nav');
+
+  function setOpen(open: boolean) {
+    if (!toggle || !nav) return;
+    nav.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+  }
+
+  toggle?.addEventListener('click', () => {
+    setOpen(!nav?.classList.contains('is-open'));
+  });
+
+  // Close after choosing a destination
+  nav?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+
+  // Close on Escape (focus returns to the toggle)
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && nav?.classList.contains('is-open')) {
+      setOpen(false);
+      toggle?.focus();
+    }
+  });
+
+  // Close when clicking outside the header
+  document.addEventListener('click', (e) => {
+    const header = document.querySelector('.site-header');
+    if (header && !header.contains(e.target as Node)) setOpen(false);
+  });
+
+  // Re-evaluate on resize (crossing the breakpoint should not leave a stale panel open)
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 1200) setOpen(false);
+  });
+</script>

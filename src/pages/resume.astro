@@ -9,7 +9,7 @@ import { breadcrumbJsonLd } from '../lib/seo';
   <!-- Screen-only actions -->
   <div class="no-print" style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem;">
     <button type="button" onclick="window.print()" class="btn btn-primary">Print / Save as PDF</button>
-    <a id="resume-download" href={profile.resumePdfPath} download class="btn btn-secondary">Download PDF ↓</a>
+    <a id="resume-download" href={profile.resumePdfPath} download="Anirban Chatterjee - Resume.pdf" class="btn btn-secondary">Download PDF ↓</a>
     <a href={`mailto:${profile.email}`} class="btn btn-secondary">{profile.email}</a>
   </div>
   <p id="resume-fallback" class="no-print" role="status" style="display: none; border: 1px solid var(--color-border); border-radius: var(--radius); padding: 1rem 1.25rem; margin-bottom: 2rem; background: var(--color-surface);">
@@ -20,15 +20,13 @@ import { breadcrumbJsonLd } from '../lib/seo';
       const link = document.getElementById('resume-download');
       const note = document.getElementById('resume-fallback');
       if (!link || !note) return;
-      fetch(link.getAttribute('href') ?? '', { method: 'HEAD' }).then(async (res) => {
-        if (!res.ok) {
+      // Safety net: only swap the link for the print fallback if the PDF is genuinely absent.
+      fetch(link.getAttribute('href') ?? '', { method: 'HEAD' }).then((res) => {
+        if (res.status === 404 || res.status === 410) {
           link.remove();
           note.style.display = 'block';
         }
-      }).catch(() => {
-        link.remove();
-        note.style.display = 'block';
-      });
+      }).catch(() => { /* offline/transient: keep the download link */ });
     })();
   </script>
 

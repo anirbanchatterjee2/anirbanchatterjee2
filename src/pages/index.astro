@@ -39,7 +39,7 @@ const jsonLd = [personJsonLd()];
         </div>
         <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
           <a href="/experience" class="btn btn-primary" style="padding: 0.875rem 1.75rem;">Explore My Work</a>
-          <a href={profile.resumePdfPath} download class="btn btn-secondary" style="padding: 0.875rem 1.75rem;">Download Resume</a>
+          <a href={profile.resumePdfPath} download="Anirban Chatterjee - Resume.pdf" class="btn btn-secondary" style="padding: 0.875rem 1.75rem;">Download Resume</a>
         </div>
         <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
           <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 0.5rem; color: var(--color-text-secondary); text-decoration: none; font-size: 0.9rem;">LinkedIn ↗</a>
@@ -185,7 +185,7 @@ const jsonLd = [personJsonLd()];
       <a href={`mailto:${profile.email}`} class="btn btn-secondary" style="padding: 0.875rem 1.75rem;">{profile.email}</a>
       <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 0.875rem 1.75rem;">LinkedIn ↗</a>
       <a href={profile.github} target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 0.875rem 1.75rem;">GitHub ↗</a>
-      <a href={profile.resumePdfPath} download class="btn btn-primary" style="padding: 0.875rem 1.75rem;">Resume</a>
+      <a href={profile.resumePdfPath} download="Anirban Chatterjee - Resume.pdf" class="btn btn-primary" style="padding: 0.875rem 1.75rem;">Resume</a>
     </div>
   </section>
 </BaseLayout>

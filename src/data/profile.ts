@@ -18,7 +18,7 @@ export const profile = {
   email: 'hereiam.1987@gmail.com',
   linkedin: 'https://www.linkedin.com/in/anirban-chatterjee-42151a19/',
   github: 'https://github.com/anirbanchatterjee2',
-  resumePdfPath: '/resume.pdf', // Place a generated PDF at public/resume.pdf (see /resume page)
+  resumePdfPath: '/resume.pdf', // Real CV deployed at public/resume.pdf (2-page PDF)
   heroIntro:
     'I lead large global engineering organisations building regulated, high-throughput platforms, and apply AI where it measurably reduces cost and risk.',
   shortIntro:
